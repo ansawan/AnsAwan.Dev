@@ -1,0 +1,17 @@
+node_modules
+.next
+out
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+
+# Hostinger upload bundle (rebuild with npm run build)
+*.zip
+
+# Local env / OS files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

@@ -1,0 +1,33 @@
+name: Build site
+
+# Builds the static export on every push / pull request and attaches a
+# Hostinger-ready zip (contents of out/, including .htaccess and send.php)
+# to the run. Download it from the run's "Artifacts" section.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Upload Hostinger bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: ansawan-dev-hostinger
+          path: out/
+          include-hidden-files: true
+          retention-days: 30
