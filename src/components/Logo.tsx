@@ -1,4 +1,4 @@
-/* Inline copies of public/logo/ansawan-logo-currentcolor.svg and -mark.svg.
+/* Inline logo (mark + wordmark) that takes its text colour from the page, so it works in both themes. Same drawing as public/logo/ansawan-logo-mark.svg.
    Inline so "ansawan" follows the text colour; the tile and ".dev" stay red. */
 
 const mark = (
