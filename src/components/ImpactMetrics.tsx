@@ -9,10 +9,10 @@ export function ImpactMetrics() {
           Impact
         </h2>
         <ScrollZoom>
-        <div className="relative isolate overflow-hidden rounded-[2rem] border border-line bg-surface">
+        <div className="card card-featured relative isolate overflow-hidden rounded-[2rem] border border-line bg-surface">
           <div
             aria-hidden
-            className="absolute -top-40 left-1/2 -z-10 size-[600px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,31,61,0.22),transparent_65%)] blur-2xl"
+            className="absolute -top-40 left-1/2 -z-10 size-[600px] -translate-x-1/2 rounded-full glow bg-[radial-gradient(circle,rgba(255,31,61,0.22),transparent_65%)] blur-2xl"
           />
           <Stagger as="div" className="grid grid-cols-2 divide-line lg:grid-cols-4 lg:divide-x">
             {impactMetrics.items.map((m, i) => (
@@ -22,7 +22,7 @@ export function ImpactMetrics() {
                   i % 2 === 0 ? "border-r border-line lg:border-r-0" : ""
                 }`}
               >
-                <span className="font-display text-4xl font-bold tracking-tight text-white md:text-6xl">
+                <span className="font-display text-4xl font-bold tracking-tight text-strong md:text-6xl">
                   <Counter value={m.value} suffix={m.suffix} />
                 </span>
                 <span className="text-sm text-muted">{m.label}</span>
@@ -32,7 +32,7 @@ export function ImpactMetrics() {
         </div>
         </ScrollZoom>
         {impactMetrics.placeholder && (
-          <p className="mt-3 text-right text-[11px] uppercase tracking-[0.14em] text-muted/70">Placeholder figures</p>
+          <p className="mt-3 text-right text-[11px] uppercase tracking-[0.14em] text-muted/70 light:text-faint">Placeholder figures</p>
         )}
       </div>
     </section>

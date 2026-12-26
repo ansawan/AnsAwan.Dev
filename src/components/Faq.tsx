@@ -10,7 +10,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
   const id = useId();
 
   return (
-    <div className="divide-y divide-line rounded-3xl border border-line bg-surface">
+    <div className="divide-y divide-line card rounded-3xl border border-line bg-surface">
       {items.map((item, i) => {
         const isOpen = open === i;
         return (
@@ -26,7 +26,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
               >
                 <span
                   className={`font-display text-lg font-semibold tracking-tight transition-colors md:text-xl ${
-                    isOpen ? "text-white" : "text-paper/90 group-hover:text-white"
+                    isOpen ? "text-strong" : "text-paper/90 group-hover:text-strong"
                   }`}
                 >
                   {item.q}

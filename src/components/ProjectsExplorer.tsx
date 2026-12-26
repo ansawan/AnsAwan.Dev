@@ -44,7 +44,7 @@ export function ProjectsExplorer() {
               aria-pressed={on}
               onClick={() => choose(c.id)}
               className={`relative inline-flex items-center gap-2 rounded-full border px-4 py-2.5 font-display text-sm font-semibold transition-colors ${
-                on ? "border-accent-deep text-white" : "border-line bg-surface text-muted hover:border-accent/50 hover:text-white"
+                on ? "border-accent-deep text-white" : "border-line bg-surface text-muted hover:border-accent/50 hover:text-strong light:text-paper"
               }`}
             >
               {on && (
@@ -55,7 +55,7 @@ export function ProjectsExplorer() {
                 />
               )}
               <span className="relative">{c.label}</span>
-              <span className={`relative text-xs tabular-nums ${on ? "text-white/80" : "text-muted/70"}`}>{count(c.id)}</span>
+              <span className={`relative text-xs tabular-nums ${on ? "text-white/80 light:text-white" : "text-muted/70 light:text-faint"}`}>{count(c.id)}</span>
             </button>
           );
         })}

@@ -59,9 +59,9 @@ export function Process({
               >
                 {i + 1}
               </span>
-              <div className="group h-full rounded-2xl border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50">
+              <div className="card group h-full rounded-2xl border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50">
                 <Icon name={step.icon} className="mb-5 size-7 text-accent" />
-                <h3 className="font-display text-lg font-bold tracking-tight text-white">
+                <h3 className="font-display text-lg font-bold tracking-tight text-strong">
                   <span className="sr-only">Step {i + 1}: </span>
                   {step.title}
                 </h3>

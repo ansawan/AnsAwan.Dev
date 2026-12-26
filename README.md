@@ -47,4 +47,4 @@ The site is exported as plain static files, so it runs on any PHP/HTML host.
 
 To update the site later, rebuild and re-upload the same way.
 
-SEO is built in: metadata, Open Graph image (`src/app/opengraph-image.tsx`), favicon (`src/app/icon.svg`), `sitemap.xml`, `robots.txt`, and Person JSON-LD.
+SEO is built in: metadata, Open Graph image (`public/og-image.png`), favicon and logo files (`public/logo/`), web manifest (`src/app/manifest.ts`), `sitemap.xml`, `robots.txt`, and Person JSON-LD.

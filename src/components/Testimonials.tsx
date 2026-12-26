@@ -24,7 +24,7 @@ function Card({ t }: { t: Testimonial }) {
   return (
     <motion.figure
       {...tilt}
-      className="flex h-full flex-col rounded-3xl border border-line bg-surface p-7 transition-colors duration-300 hover:border-accent/40"
+      className="card flex h-full flex-col rounded-3xl border border-line bg-surface p-7 transition-colors duration-300 hover:border-accent/40"
     >
       <div className="mb-6 flex items-center justify-between">
         <Icon name="quote" className="size-7 text-accent" />

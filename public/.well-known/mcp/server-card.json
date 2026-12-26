@@ -1,0 +1,10 @@
+{
+  "name": "ansawan.dev",
+  "version": "1.0.0",
+  "description": "Read-only information about Ans Awan, Agentic AI Engineer: services, projects, FAQ and contact details.",
+  "serverInfo": { "name": "ansawan.dev", "title": "Ans Awan", "version": "1.0.0" },
+  "endpoint": "https://ansawan.dev/mcp",
+  "transport": { "type": "streamable-http", "endpoint": "https://ansawan.dev/mcp" },
+  "capabilities": { "tools": {} },
+  "authentication": { "required": false }
+}

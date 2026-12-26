@@ -9,7 +9,7 @@ import { Icon } from "./primitives";
 type Status = "idle" | "sending" | "sent" | "error";
 
 const inputCls =
-  "w-full rounded-xl border border-line bg-ink/70 px-4 py-3.5 text-paper placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30";
+  "w-full rounded-xl border border-line bg-ink/70 px-4 py-3.5 text-paper placeholder:text-muted/70 light:bg-surface light:placeholder:text-faint transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30";
 
 const labelCls = "mb-2 block text-sm font-medium text-paper";
 
@@ -155,7 +155,7 @@ export function ContactForm({ idPrefix = "", className = "" }: { idPrefix?: stri
   return (
     <form
       onSubmit={onSubmit}
-      className={`rounded-[2rem] border border-line bg-surface/80 p-6 backdrop-blur md:p-10 ${className}`}
+      className={`card card-featured rounded-[2rem] border border-line bg-surface/80 p-6 backdrop-blur md:p-10 ${className}`}
       aria-describedby={statusId}
     >
       {/* Spam trap: hidden from people, but bots fill it in and get silently dropped */}
@@ -244,7 +244,7 @@ export function ContactForm({ idPrefix = "", className = "" }: { idPrefix?: stri
           type="submit"
           disabled={status === "sending"}
           whileTap={{ scale: 0.97 }}
-          className="group inline-flex items-center gap-2 rounded-full bg-accent-deep px-7 py-3.5 font-display text-sm font-semibold text-white transition-shadow duration-300 hover:shadow-[0_0_32px_0_rgba(255,31,61,0.45)] disabled:opacity-60"
+          className="group inline-flex items-center gap-2 rounded-full bg-accent-deep px-7 py-3.5 font-display text-sm font-semibold text-white transition-shadow duration-300 hover:shadow-[0_0_32px_0_rgba(255,31,61,0.45)] light:hover:shadow-[0_8px_24px_-8px_rgba(225,6,0,0.45)] disabled:opacity-60"
         >
           {status === "sending" ? "Sending…" : "Send message"}
           <Icon name="arrow" className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -260,7 +260,7 @@ export function ContactForm({ idPrefix = "", className = "" }: { idPrefix?: stri
               </motion.p>
             )}
             {status === "error" && (
-              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-accent">
+              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-accent light:rounded-md light:bg-soft light:text-strong light:shadow-[0_0_0_2px_#e10600]">
                 {errorMsg || `Something went wrong. Please email me at ${profile.email}.`}
               </motion.p>
             )}

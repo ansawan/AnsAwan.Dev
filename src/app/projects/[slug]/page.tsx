@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
+import { JsonLd } from "@/components/JsonLd";
+import { ProjectGallery } from "@/components/ProjectGallery";
 import { CtaSection } from "@/components/CtaSection";
 import { SectionBackdrop } from "@/components/SectionBackdrop";
 import { VideoBlock } from "@/components/VideoBlock";
@@ -9,6 +11,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { ButtonLink, ConceptBadge, Container, Icon, Tag, type AnyIcon } from "@/components/primitives";
 import { projectCategories, projects } from "@/data/content";
 import { pageMetadata } from "@/lib/seo";
+import { projectSchema } from "@/lib/schema";
 
 type Params = { slug: string };
 
@@ -57,6 +60,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
   return (
     <>
+      <JsonLd data={projectSchema(project)} />
       <PageHero
         eyebrow={`Case Study ${String(index + 1).padStart(2, "0")} · ${projectCategories.find((c) => c.id === project.category)?.label}`}
         title={project.title} intro={project.hook}>
@@ -86,32 +90,38 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         </div>
       </PageHero>
 
-      {/* Visual / screenshot slot */}
-      <section aria-label="Project preview" className="pb-8">
-        <Container>
-          <Reveal>
-            <div className="relative aspect-[16/8] overflow-hidden rounded-[2rem] border border-line bg-surface-2">
-              {project.image ? (
-                <Image
-                  src={project.image}
-                  alt={`Screenshot of ${project.title}`}
-                  fill
-                  priority
-                  sizes="(min-width: 1152px) 1104px, 100vw"
-                  className="object-cover"
-                />
-              ) : (
-                <div aria-hidden className="flex h-full flex-col items-center justify-center gap-3 bg-grid">
-                  <span className="font-display text-8xl font-bold tracking-tighter text-white/[0.07] md:text-9xl">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-xs uppercase tracking-[0.25em] text-muted">Screenshots coming soon</span>
-                </div>
-              )}
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      {/* Demo video if there is one, otherwise the screenshot slot */}
+      {project.videoUrl ? (
+        <VideoBlock url={project.videoUrl} poster={project.videoPoster} title={project.title} />
+      ) : (
+        <section aria-label="Project preview" className="pb-8">
+          <Container>
+            <Reveal>
+              <div className="card relative aspect-[16/8] overflow-hidden rounded-[2rem] border border-line bg-surface-2">
+                {project.image ? (
+                  <Image
+                    src={project.image}
+                    alt={`Screenshot of ${project.title}`}
+                    fill
+                    priority
+                    sizes="(min-width: 1152px) 1104px, 100vw"
+                    className="object-cover"
+                  />
+                ) : (
+                  <div aria-hidden className="flex h-full flex-col items-center justify-center gap-3 bg-grid">
+                    <span className="font-display text-8xl font-bold tracking-tighter text-strong/[0.07] md:text-9xl">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-xs uppercase tracking-[0.25em] text-muted">Screenshots coming soon</span>
+                  </div>
+                )}
+              </div>
+            </Reveal>
+          </Container>
+        </section>
+      )}
+
+      {project.gallery && <ProjectGallery images={project.gallery} />}
 
       {/* Problem / Solution / Result */}
       <section aria-label="Case study" className="relative isolate py-16 md:py-24">
@@ -122,7 +132,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
               <StaggerItem
                 key={b.label}
                 as="article"
-                className="grid gap-6 rounded-3xl border border-line bg-surface p-6 md:grid-cols-[240px_1fr] md:gap-10 md:p-10"
+                className="card grid gap-6 rounded-3xl border border-line bg-surface p-6 md:grid-cols-[240px_1fr] md:gap-10 md:p-10"
               >
                 <div className="flex items-center gap-4 md:flex-col md:items-start">
                   <span className="grid size-12 place-items-center rounded-xl bg-accent/10 text-accent">
@@ -130,7 +140,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                   </span>
                   <div>
                     <p className="font-display text-sm text-muted">0{i + 1}</p>
-                    <h2 className="font-display text-2xl font-bold tracking-tight text-white">{b.label}</h2>
+                    <h2 className="font-display text-2xl font-bold tracking-tight text-strong">{b.label}</h2>
                   </div>
                 </div>
                 <div className="text-lg leading-relaxed text-muted">{b.body}</div>
@@ -146,8 +156,6 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         </Container>
       </section>
 
-      {project.videoUrl && <VideoBlock url={project.videoUrl} title={project.title} />}
-
       {/* Prev / next */}
       <nav aria-label="More projects" className="pb-8">
         <Container className="grid gap-4 sm:grid-cols-2">
@@ -158,14 +166,14 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             <Link
               key={label}
               href={`/projects/${p.slug}`}
-              className={`group flex flex-col gap-2 rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent/50 ${align}`}
+              className={`card group flex flex-col gap-2 rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent/50 ${align}`}
             >
               <span className="flex items-center gap-2 text-sm text-muted">
                 {icon === "arrowLeft" && <Icon name={icon} className="size-4 transition-transform group-hover:-translate-x-1" />}
                 {label}
                 {icon === "arrow" && <Icon name={icon} className="size-4 transition-transform group-hover:translate-x-1" />}
               </span>
-              <span className="font-display text-lg font-bold tracking-tight text-white transition-colors group-hover:text-accent">
+              <span className="font-display text-lg font-bold tracking-tight text-strong transition-colors group-hover:text-accent">
                 {p.title}
               </span>
             </Link>

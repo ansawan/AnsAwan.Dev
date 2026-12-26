@@ -8,7 +8,7 @@ import { ScrollZoom, fadeUp, useTilt } from "./motion";
 import { SectionBackdrop } from "./SectionBackdrop";
 
 const cardCls =
-  "group relative isolate overflow-hidden rounded-3xl border border-line bg-surface transition-[border-color,box-shadow] duration-300 hover:border-accent/60 hover:shadow-[0_0_0_1px_rgba(255,31,61,0.25),0_0_48px_-12px_rgba(255,31,61,0.45)]";
+  "card group relative isolate overflow-hidden rounded-3xl border border-line bg-surface transition-[border-color,box-shadow] duration-300 hover:border-accent/60 hover:shadow-[0_0_0_1px_rgba(255,31,61,0.25),0_0_48px_-12px_rgba(255,31,61,0.45)]";
 
 /** Decorative agent diagram: a hub agent linked to the tools it uses, with flowing links. */
 function AgentDiagram() {
@@ -24,7 +24,7 @@ function AgentDiagram() {
     <svg
       aria-hidden
       viewBox="0 0 620 340"
-      className="pointer-events-none absolute right-0 top-1/2 -z-10 w-full max-w-[560px] -translate-y-1/2 opacity-25 transition-opacity duration-500 group-hover:opacity-100 sm:opacity-60 md:w-[62%]"
+      className="pointer-events-none absolute right-0 top-1/2 -z-10 w-full max-w-[560px] -translate-y-1/2 opacity-25 transition-opacity duration-500 group-hover:opacity-100 sm:opacity-60 md:w-[62%] light:sm:opacity-100"
     >
       <defs>
         <radialGradient id="hubGlow">
@@ -52,8 +52,8 @@ function AgentDiagram() {
       <circle cx={hub.x} cy={hub.y} r="6" fill="#fff" />
       {tools.map((t) => (
         <g key={t.label}>
-          <circle cx={t.x} cy={t.y} r="7" fill="#1a1a1a" stroke="rgb(255,31,61)" strokeOpacity="0.8" strokeWidth="1.5" />
-          <text x={t.x} y={t.y + 24} textAnchor="middle" fill="#a3a3a3" fontSize="12" fontFamily="var(--font-inter)">
+          <circle cx={t.x} cy={t.y} r="7" className="fill-surface" stroke="rgb(255,31,61)" strokeOpacity="0.8" strokeWidth="1.5" />
+          <text x={t.x} y={t.y + 24} textAnchor="middle" className="fill-muted" fontSize="12" fontFamily="var(--font-inter)">
             {t.label}
           </text>
         </g>
@@ -101,20 +101,20 @@ export function WhatIDo() {
         >
           {/* Featured card */}
           <motion.li variants={fadeUp} className="md:col-span-2 lg:row-span-2">
-            <BentoCard className={`${cardCls} flex h-full min-h-[380px] flex-col p-8 md:min-h-[440px] md:p-10`}>
+            <BentoCard className={`${cardCls} card-featured flex h-full min-h-[380px] flex-col p-8 md:min-h-[440px] md:p-10`}>
               <AgentDiagram />
               {/* Keeps text readable over the diagram */}
               <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-surface from-30% via-surface/50 via-50% to-transparent to-70%" />
               <span className="grid size-14 place-items-center rounded-2xl bg-accent/10 text-accent transition-colors duration-300 group-hover:bg-accent-deep group-hover:text-white">
                 <Icon name={featured.icon} className="size-7" />
               </span>
-              <h3 className="mt-8 font-display text-3xl font-bold tracking-tight text-white md:text-4xl">{featured.title}</h3>
+              <h3 className="mt-8 font-display text-3xl font-bold tracking-tight text-strong md:text-4xl">{featured.title}</h3>
               <p className="mt-4 max-w-md leading-relaxed text-muted md:text-lg">{featured.description}</p>
               <ul aria-label="Tools" className="mt-auto flex flex-wrap gap-2 pt-8">
                 {featured.stack.map((s) => (
                   <li
                     key={s}
-                    className="flex items-center gap-2 rounded-full border border-line bg-ink/70 px-3 py-1.5 text-xs text-paper/85 backdrop-blur"
+                    className="chip flex items-center gap-2 rounded-full border border-line bg-ink/70 px-3 py-1.5 text-xs text-paper/85 backdrop-blur"
                   >
                     <ToolLogo name={s} className="size-3.5 text-muted" />
                     {s}
@@ -130,7 +130,7 @@ export function WhatIDo() {
               <BentoCard className={`${cardCls} flex h-full flex-col p-7`}>
                 <div
                   aria-hidden
-                  className="absolute -right-16 -top-16 -z-10 size-48 rounded-full bg-accent/20 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
+                  className="absolute -right-16 -top-16 -z-10 size-48 rounded-full bg-accent/20 opacity-0 blur-3xl light:bg-accent/10 transition-opacity duration-500 group-hover:opacity-100"
                 />
                 <div className="flex items-center justify-between">
                   <span className="grid size-12 place-items-center rounded-xl bg-accent/10 text-accent transition-colors duration-300 group-hover:bg-accent-deep group-hover:text-white">
@@ -142,7 +142,7 @@ export function WhatIDo() {
                     ))}
                   </span>
                 </div>
-                <h3 className="mt-6 font-display text-xl font-bold tracking-tight text-white">{item.title}</h3>
+                <h3 className="mt-6 font-display text-xl font-bold tracking-tight text-strong">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{item.description}</p>
               </BentoCard>
             </motion.li>

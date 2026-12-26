@@ -16,11 +16,11 @@ export function ProjectCard({ project, index, animate = true }: { project: Proje
       as="article"
       lift
       reveal={animate}
-      className="group relative flex w-full flex-col overflow-hidden rounded-3xl border border-line bg-surface transition-colors duration-300 focus-within:border-accent/60 hover:border-accent/50"
+      className={`card ${project.featured ? "card-featured " : ""}group relative flex w-full flex-col overflow-hidden rounded-3xl border border-line bg-surface transition-colors duration-300 focus-within:border-accent/60 hover:border-accent/50`}
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-accent/25 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-accent/25 opacity-0 blur-3xl light:bg-accent/10 transition-opacity duration-500 group-hover:opacity-100"
       />
 
       <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-surface-2">
@@ -34,7 +34,7 @@ export function ProjectCard({ project, index, animate = true }: { project: Proje
           />
         ) : (
           <div aria-hidden className="flex h-full items-center justify-center bg-grid">
-            <span className="font-display text-7xl font-bold tracking-tighter text-white/[0.07] transition-colors duration-500 group-hover:text-accent/25">
+            <span className="font-display text-7xl font-bold tracking-tighter text-strong/[0.07] transition-colors duration-500 group-hover:text-accent/25">
               {String(index + 1).padStart(2, "0")}
             </span>
           </div>
@@ -44,7 +44,7 @@ export function ProjectCard({ project, index, animate = true }: { project: Proje
 
       <div className="flex flex-1 flex-col p-6 md:p-7">
         {category && <p className="mb-2 text-xs font-medium uppercase tracking-[0.16em] text-accent">{category}</p>}
-        <h3 className="font-display text-xl font-bold tracking-tight text-white md:text-2xl">
+        <h3 className="font-display text-xl font-bold tracking-tight text-strong md:text-2xl">
           {/* Stretched link: the whole card is clickable, one tab stop */}
           <Link href={href} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
             {project.title}
