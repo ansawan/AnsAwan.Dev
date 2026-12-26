@@ -1,5 +1,6 @@
 import { PageHero } from "@/components/PageHero";
 import { ProjectsExplorer } from "@/components/ProjectsExplorer";
+import { BookCards } from "@/components/BookCards";
 import { CtaSection } from "@/components/CtaSection";
 import { SectionBackdrop } from "@/components/SectionBackdrop";
 import { Container } from "@/components/primitives";
@@ -29,6 +30,7 @@ export default function ProjectsPage() {
           )}
         </Container>
       </section>
+      <BookCards />
       <CtaSection title="Have a workflow like these? *Let's automate it.*" />
     </>
   );

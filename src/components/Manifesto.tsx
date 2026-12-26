@@ -26,16 +26,25 @@ function toWords(lines: string[]): Word[] {
   return out;
 }
 
-function ScrollWord({ word, progress, range }: { word: Word; progress: MotionValue<number>; range: [number, number] }) {
+function ScrollWord({ word, className, progress, range }: { word: Word; className: string; progress: MotionValue<number>; range: [number, number] }) {
   const opacity = useTransform(progress, range, [0.14, 1]);
   return (
     <>
-      <motion.span style={{ opacity }} className={word.accent ? "text-accent" : "text-white"}>
+      <motion.span style={{ opacity }} className={className}>
         {word.text}
       </motion.span>{" "}
       {word.lineEnd && <br className="hidden md:block" />}
     </>
   );
+}
+
+/** Colour classes for a word. In light mode a run of accent words shares one red pill. */
+function wordClass(words: Word[], i: number) {
+  const word = words[i];
+  if (!word.accent) return "text-strong";
+  const first = !words[i - 1]?.accent || words[i - 1].lineEnd;
+  const last = !words[i + 1]?.accent || word.lineEnd;
+  return `text-accent hl hl-join${first ? " hl-join-start" : ""}${last ? " hl-join-end" : ""}`;
 }
 
 /** Large centred manifesto; each word lights up as you scroll through it. */
@@ -60,13 +69,13 @@ export function Manifesto() {
         {reduce ? (
           words.map((w, i) => (
             <span key={i}>
-              <span className={w.accent ? "text-accent" : "text-white"}>{w.text}</span>{" "}
+              <span className={wordClass(words, i)}>{w.text}</span>{" "}
               {w.lineEnd && <br className="hidden md:block" />}
             </span>
           ))
         ) : (
           words.map((w, i) => (
-            <ScrollWord key={i} word={w} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />
+            <ScrollWord key={i} word={w} className={wordClass(words, i)} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />
           ))
         )}
         </span>

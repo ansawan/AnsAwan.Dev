@@ -30,8 +30,8 @@ export function SectionBackdrop({ variant, className = "" }: { variant: Backdrop
     >
       {variant === "aurora" && (
         <motion.div style={{ y }} className="absolute inset-[-15%]">
-          <div className="absolute left-[5%] top-[15%] aspect-square w-[55%] max-w-[760px] animate-aurora rounded-full bg-[radial-gradient(circle,rgba(255,31,61,0.2),transparent_65%)]" />
-          <div className="absolute right-[0%] top-[35%] aspect-square w-[50%] max-w-[700px] animate-aurora-rev rounded-full bg-[radial-gradient(circle,rgba(225,6,0,0.18),transparent_65%)]" />
+          <div className="absolute left-[5%] top-[15%] aspect-square w-[55%] max-w-[760px] animate-aurora rounded-full glow bg-[radial-gradient(circle,rgba(255,31,61,0.2),transparent_65%)]" />
+          <div className="absolute right-[0%] top-[35%] aspect-square w-[50%] max-w-[700px] animate-aurora-rev rounded-full glow bg-[radial-gradient(circle,rgba(225,6,0,0.18),transparent_65%)]" />
           <div className="absolute bottom-[10%] left-[35%] aspect-square w-[35%] max-w-[500px] animate-aurora rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.05),transparent_65%)] [animation-delay:-6s]" />
         </motion.div>
       )}
@@ -39,12 +39,12 @@ export function SectionBackdrop({ variant, className = "" }: { variant: Backdrop
       {variant === "grid" && (
         <>
           {/* Horizon glow */}
-          <div className="absolute inset-x-0 bottom-[42%] mx-auto h-48 w-[80%] rounded-[100%] bg-[radial-gradient(ellipse,rgba(255,31,61,0.28),transparent_70%)]" />
+          <div className="absolute inset-x-0 bottom-[42%] mx-auto h-48 w-[80%] rounded-[100%] glow bg-[radial-gradient(ellipse,rgba(255,31,61,0.28),transparent_70%)]" />
           {/* Perspective floor that rolls toward the viewer as you scroll */}
           <div className="absolute inset-x-0 bottom-0 h-[62%] [perspective:700px] [mask-image:linear-gradient(to_top,black_10%,transparent_90%)]">
             <motion.div
               style={{ backgroundPositionY: gridY }}
-              className="absolute inset-x-[-60%] bottom-0 h-[220%] origin-bottom [transform:rotateX(64deg)] bg-[linear-gradient(rgba(255,31,61,0.28)_1px,transparent_1px),linear-gradient(90deg,rgba(255,31,61,0.2)_1px,transparent_1px)] bg-[size:64px_64px]"
+              className="absolute inset-x-[-60%] bottom-0 h-[220%] origin-bottom [transform:rotateX(64deg)] bg-[linear-gradient(rgba(255,31,61,0.28)_1px,transparent_1px),linear-gradient(90deg,rgba(255,31,61,0.2)_1px,transparent_1px)] bg-[size:64px_64px] light:opacity-40"
             />
           </div>
         </>
@@ -98,7 +98,7 @@ export function SectionBackdrop({ variant, className = "" }: { variant: Backdrop
           {[8, 21, 34, 50, 63, 77, 91].map((left, i) => (
             <span
               key={left}
-              className="absolute top-0 h-full w-px bg-gradient-to-b from-transparent via-white/[0.06] to-transparent"
+              className="absolute top-0 h-full w-px bg-gradient-to-b from-transparent via-strong/[0.06] to-transparent"
               style={{ left: `${left}%` }}
             >
               <span
@@ -113,7 +113,7 @@ export function SectionBackdrop({ variant, className = "" }: { variant: Backdrop
       {variant === "spotlight" && (
         <motion.div
           style={{ rotate }}
-          className="absolute left-1/2 top-1/2 aspect-square w-[1500px] max-w-none -translate-x-1/2 -translate-y-1/2 rounded-full bg-[conic-gradient(from_180deg,transparent_0deg,rgba(255,31,61,0.16)_35deg,transparent_80deg,transparent_180deg,rgba(255,31,61,0.1)_215deg,transparent_260deg)] [mask-image:radial-gradient(circle,black_15%,transparent_60%)]"
+          className="absolute left-1/2 top-1/2 aspect-square w-[1500px] max-w-none -translate-x-1/2 -translate-y-1/2 rounded-full bg-[conic-gradient(from_180deg,transparent_0deg,rgba(255,31,61,0.16)_35deg,transparent_80deg,transparent_180deg,rgba(255,31,61,0.1)_215deg,transparent_260deg)] [mask-image:radial-gradient(circle,black_15%,transparent_60%)] light:opacity-50"
         />
       )}
     </div>

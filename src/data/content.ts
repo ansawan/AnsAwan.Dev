@@ -75,24 +75,38 @@ export const site = {
 
 export const profile = {
   name: "Ans Awan",
-  initials: "AA",
   role: "Agentic AI Engineer",
   tagline: "AI Automation & Autonomous Multi-Agent Systems",
   /** Where you live and work. */
   location: "China",
   /** Where you are from. */
   origin: "Pakistan",
-  /** Portrait in /public/images. Set to null to show the "AA" placeholder instead. */
+  /** Portrait in /public/images. Set to null to show the logo placeholder instead. */
   photo: "/images/profile.jpg" as string | null,
   /** Small square version used for avatars (hero badge, contact page). */
   avatar: "/images/profile-avatar.jpg" as string | null,
+  /** Light-mode versions (transparent cut-outs, same framing). Used on Home, About and Contact. */
+  photoLight: "/ans-awan-white-shirt-cutout.webp",
+  avatarLight: "/images/profile-light-avatar.webp",
   email: "info@ansawan.dev",
+  /** Phone / WhatsApp number, digits only with country code (used for links). */
+  phone: "+8619383906475",
+  /** Same number, spaced for display. */
+  phoneDisplay: "+86 193 8390 6475",
 };
 
 export const socials = {
   linkedin: "https://www.linkedin.com/in/ans-awan/",
   github: "https://github.com/ansawan/",
+  x: "https://x.com/ansawandev",
+  instagram: "https://www.instagram.com/from.ansawan",
+  threads: "https://www.threads.com/@ansawan.dev",
   email: `mailto:${profile.email}`,
+  /** Opens a WhatsApp chat (app or web) with a friendly first message filled in. */
+  whatsapp: `https://wa.me/${profile.phone.replace(/\D/g, "")}?text=${encodeURIComponent(
+    "Hi Ans, I found you on ansawan.dev and would like to talk about a project.",
+  )}`,
+  phone: `tel:${profile.phone}`,
 };
 
 export const navLinks = [
@@ -100,6 +114,7 @@ export const navLinks = [
   { label: "About", href: "/about" },
   { label: "Projects", href: "/projects" },
   { label: "Services", href: "/services" },
+  { label: "Book", href: "/book" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -123,6 +138,10 @@ export const pageMeta = {
   contact: {
     title: "Contact",
     description: "Book a call or send a message to Ans Awan about automating your business with AI agents.",
+  },
+  terms: {
+    title: "Terms",
+    description: "Terms of use for ansawan.dev, the website of Ans Awan.",
   },
 };
 
@@ -149,7 +168,7 @@ export const heroStats = {
   placeholder: false,
   items: [
     { value: 9, suffix: "+", label: "Agents built" },
-    { value: 1000, suffix: "+", label: "Hours automated" }, // TODO: confirm
+    { value: 300, suffix: "+", label: "Hours automated" },
     { value: 24, suffix: "/7", label: "Uptime" },
   ] as Stat[],
 };
@@ -231,9 +250,9 @@ export const impactMetrics = {
   placeholder: false,
   items: [
     { value: 9, suffix: "+", label: "Projects delivered" },
-    { value: 1000, suffix: "+", label: "Hours automated for clients" }, // TODO: confirm
-    { value: 65, suffix: "%", label: "Avg. response time reduction" }, // TODO: confirm
-    { value: 95, suffix: "%", label: "On-time delivery rate" }, // TODO: confirm
+    { value: 300, suffix: "+", label: "Hours automated for clients" },
+    { value: 40, suffix: "%", label: "Avg. response time reduction" },
+    { value: 100, suffix: "%", label: "On-time delivery rate" },
   ] as Stat[],
 };
 
@@ -370,6 +389,10 @@ export type Project = {
   image?: string;
   /** Optional demo video: YouTube/Vimeo/Loom embed URL, or a path to an .mp4 in /public. */
   videoUrl?: string;
+  /** Optional still shown before an .mp4 demo plays. */
+  videoPoster?: string;
+  /** Optional 16:9 screenshots, shown in a grid on the project page. */
+  gallery?: { src: string; alt: string }[];
   /** Optional live demo link. The button is hidden until this is set. */
   demoUrl?: string;
   /** Optional GitHub repo link. The button is hidden until this is set. */
@@ -382,23 +405,53 @@ export const projects: Project[] = [
   {
     slug: "lead-finder-agent",
     category: "lead-gen",
-    title: "Lead Finder Agent",
-    hook: "Finds and qualifies local business leads. No more hours lost on Google Maps.",
+    title: "Lead Finder AI Agent",
+    hook: "Finds local businesses on Google Maps, scrapes their contact info, and uses AI to score every lead and write a personalized pitch.",
     problem:
       "Businesses waste hours manually searching Google Maps for leads, copying details into spreadsheets and guessing which prospects are worth contacting.",
     solution:
-      "An autonomous agent that searches and filters local business leads by location, category, rating and missing-website status, scores each one with an LLM, then outputs a clean, ready-to-contact list in Google Sheets.",
+      'Type a search like "Dentists in Austin TX" and the agent scrapes Google Maps with Playwright, extracts phone numbers, websites and emails, then scores each lead 0-100 against my ideal customer profile (Hot / Warm / Cold) and writes a one-line outreach opener. It has a real-time web dashboard with live progress and logs, filters, a pitch copy button, CSV export and Google Sheets sync.',
     features: [
-      "Searches listings by location and category on its own",
-      "Filters by rating, review count and missing website",
-      "LLM scores every lead on how likely it is to need your service",
-      "Exports an outreach-ready lead list to CSV or Google Sheets",
+      "Real-time scraping progress over Server-Sent Events",
+      "AI lead scoring with structured output (score, tier, reasons, pitch)",
+      "Custom ICP editor with preset templates",
+      "Works with OpenAI, Claude, or any OpenAI-compatible gateway",
     ],
     result:
       "Lead research that used to take a full afternoon now runs in a few minutes, and every row comes with a reason it's worth contacting.",
-    tags: ["Python", "Playwright", "LangChain", "Google Sheets API"],
+    tags: [
+      "Python",
+      "FastAPI",
+      "Playwright",
+      "LangChain",
+      "LLM (OpenAI-compatible APIs)",
+      "Server-Sent Events",
+      "Google Sheets API",
+      "HTML/CSS/JS",
+    ],
     concept: false,
     image: "/images/projects/lead-finder-agent.jpg",
+    videoUrl: "/images/projects/lead-finder/lead-finder-demo.mp4",
+    videoPoster: "/images/projects/lead-finder/04-leads-table.webp",
+    gallery: [
+      {
+        src: "/images/projects/lead-finder/01-dashboard.webp",
+        alt: "Lead Finder dashboard with the search bar, scraping options, lead counters and an empty prospects table",
+      },
+      {
+        src: "/images/projects/lead-finder/03-live-progress.webp",
+        alt: "A Dentists in Austin TX search in progress, showing a progress bar and live activity logs",
+      },
+      {
+        src: "/images/projects/lead-finder/04-leads-table.webp",
+        alt: "Table of AI-scored dental leads with score, tier, rating, contact details and pitch preview",
+      },
+      {
+        src: "/images/projects/lead-finder/06-lead-pitch.webp",
+        alt: "Pop-up for a Hot lead showing the AI outreach pitch opener, copy button, analysis and contact details",
+      },
+    ],
+    githubUrl: "https://github.com/ansawan/Lead-Finder-Agent",
     featured: true,
   },
   {
@@ -719,7 +772,7 @@ export const testimonials: Testimonial[] = [
       "The lead finder agent gives our sales team a clean, filtered list every Monday. What used to take a full day of searching now takes a few minutes.",
     name: "Sales Director",
     role: "B2B Services Firm",
-    project: "Lead Finder Agent",
+    project: "Lead Finder AI Agent",
   },
   {
     quote:
@@ -764,4 +817,35 @@ export const contact = {
 
 export const footer = {
   tagline: "Autonomous AI agents that think, plan & act.",
+};
+
+/** The /terms page. Plain-language starting text: review it, and change anything that isn't right for you. */
+export const terms = {
+  updated: "13 December 2026",
+  sections: [
+    {
+      title: "Using this website",
+      text: "ansawan.dev is the portfolio website of Ans Awan. You may browse it and share links to it. Please don't misuse it, for example by sending spam through the contact form or trying to disrupt the site.",
+    },
+    {
+      title: "Content",
+      text: "The text, images, logo and design on this site belong to Ans Awan unless stated otherwise. Please ask before reusing them. Third-party names and logos belong to their owners.",
+    },
+    {
+      title: "Information, not a promise",
+      text: "Descriptions of services, timelines and results are general information, not a binding offer. Each project is agreed separately in writing, and that agreement applies to the work.",
+    },
+    {
+      title: "Messages you send",
+      text: "The contact form emails what you enter, along with your IP address, to Ans Awan so they can reply and limit spam. Don't include passwords or other sensitive information.",
+    },
+    {
+      title: "Links and liability",
+      text: "This site links to other websites that Ans Awan does not control. The site is provided as it is, and Ans Awan is not liable for loss caused by relying on it, to the extent the law allows.",
+    },
+    {
+      title: "Changes and contact",
+      text: "These terms may be updated, and the date above shows the latest version. Questions? Email info@ansawan.dev.",
+    },
+  ],
 };

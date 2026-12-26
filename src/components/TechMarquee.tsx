@@ -18,7 +18,7 @@ function Row({ items, reverse = false }: { items: string[]; reverse?: boolean })
           <li
             key={`${name}-${i}`}
             aria-hidden={i >= items.length}
-            className="flex items-center gap-3 whitespace-nowrap rounded-2xl border border-line bg-surface px-5 py-3.5 font-display text-base font-semibold tracking-tight text-paper/85 transition-colors hover:border-accent/60 hover:text-white md:text-lg [&:hover_svg]:text-accent"
+            className="chip flex items-center gap-3 whitespace-nowrap rounded-2xl border border-line bg-surface px-5 py-3.5 font-display text-base font-semibold tracking-tight text-paper/85 transition-colors hover:border-accent/60 hover:text-strong md:text-lg [&:hover_svg]:text-accent"
           >
             <ToolLogo name={name} className="size-5 text-muted transition-colors" />
             {name}
@@ -35,7 +35,7 @@ export function TechMarquee() {
       <SectionBackdrop variant="beams" />
       <Reveal className="mx-auto mb-12 max-w-6xl px-4 sm:px-6">
         <Eyebrow>Tech Stack & Integrations</Eyebrow>
-        <h2 id="stack-heading" className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
+        <h2 id="stack-heading" className="font-display text-3xl font-bold tracking-tight text-strong sm:text-4xl md:text-5xl">
           <AccentText text="Plugs into *the tools you already use.*" />
         </h2>
       </Reveal>

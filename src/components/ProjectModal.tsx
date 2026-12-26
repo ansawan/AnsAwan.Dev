@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { profile } from "@/data/content";
+import { profile, socials } from "@/data/content";
 import { ContactForm } from "./ContactForm";
 import { Icon } from "./primitives";
 import { ease } from "./motion";
@@ -63,7 +63,7 @@ export function ProjectModal({ open, onClose }: { open: boolean; onClose: () => 
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
         >
-          <div aria-hidden onClick={onClose} className="absolute inset-0 bg-black/75 backdrop-blur-sm" />
+          <div aria-hidden onClick={onClose} className="absolute inset-0 bg-black/75 backdrop-blur-sm light:bg-[#111]/55" />
           <motion.div
             ref={panel}
             role="dialog"
@@ -73,19 +73,28 @@ export function ProjectModal({ open, onClose }: { open: boolean; onClose: () => 
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.98 }}
             transition={{ duration: 0.35, ease }}
-            className="relative max-h-[92dvh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-t-[2rem] border border-line bg-ink shadow-[0_0_80px_rgba(255,31,61,0.18)] sm:rounded-[2rem]"
+            className="relative max-h-[92dvh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-t-[2rem] border border-line bg-ink shadow-[0_0_80px_rgba(255,31,61,0.18)] light:border-2 light:border-strong light:shadow-none sm:rounded-[2rem]"
           >
             <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-line bg-ink/95 px-6 py-5 backdrop-blur md:px-10">
               <div>
-                <h2 id="project-modal-title" className="font-display text-2xl font-bold tracking-tight text-white">
+                <h2 id="project-modal-title" className="font-display text-2xl font-bold tracking-tight text-strong">
                   Start a project
                 </h2>
-                <p className="mt-1 text-sm text-muted">
+                <p className="mt-1 text-sm text-muted wrap-anywhere">
                   Tell me about your workflow. I&apos;ll reply within 24 hours, or email{" "}
-                  <a href={`mailto:${profile.email}`} className="text-paper underline-offset-4 hover:text-accent hover:underline">
+                  <a href={socials.email} className="text-paper underline-offset-4 hover:text-accent hover:underline">
                     {profile.email}
                   </a>
                 </p>
+                <a
+                  href={socials.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-[#1ebe5b] light:text-[#111]"
+                >
+                  <Icon name="whatsapp" className="size-4" />
+                  Prefer to chat? WhatsApp me
+                </a>
               </div>
               <button
                 type="button"
@@ -97,7 +106,7 @@ export function ProjectModal({ open, onClose }: { open: boolean; onClose: () => 
               </button>
             </div>
             <Suspense>
-              <ContactForm idPrefix="modal-" className="!rounded-none !border-0 !bg-transparent" />
+              <ContactForm idPrefix="modal-" className="!rounded-none !border-0 !bg-transparent light:!shadow-none" />
             </Suspense>
           </motion.div>
         </motion.div>

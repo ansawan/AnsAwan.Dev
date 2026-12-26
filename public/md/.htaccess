@@ -1,0 +1,10 @@
+# Markdown copies of the pages (served in place of the page for Accept: text/markdown)
+<IfModule mod_mime.c>
+  ForceType "text/markdown; charset=utf-8"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set Vary "Accept"
+  # Never let a shared cache hand Markdown to a browser
+  Header set Cache-Control "private, no-cache"
+</IfModule>

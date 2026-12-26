@@ -15,17 +15,42 @@ ErrorDocument 404 /404.html
   # www.ansawan.dev -> ansawan.dev
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
-</IfModule>
 
-# Social preview images are PNGs saved without a file extension
-<FilesMatch "^opengraph-image$">
-  ForceType image/png
-</FilesMatch>
+  # MCP server for AI agents
+  RewriteRule ^mcp/?$ mcp.php [L]
+
+  # Agents that ask for Markdown get the Markdown copy of the page
+  RewriteCond %{HTTP:Accept} text/markdown
+  RewriteRule ^$ md/home.md [L]
+  RewriteCond %{HTTP:Accept} text/markdown
+  RewriteRule ^(about|contact|projects|services|terms)/?$ md/$1.md [L]
+  RewriteCond %{HTTP:Accept} text/markdown
+  RewriteCond %{DOCUMENT_ROOT}/md/projects-$1.md -f
+  RewriteRule ^projects/([a-z0-9-]+)/?$ md/projects-$1.md [L]
+</IfModule>
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Point AI agents to the site summary and the MCP server (RFC 8288)
+  <FilesMatch "\.(html|md)$">
+    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </agent.md>; rel=\"service-doc\"; type=\"text/plain\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
+  </FilesMatch>
+  # The same URL can answer with HTML or Markdown
+  <FilesMatch "\.html$">
+    Header append Vary "Accept"
+  </FilesMatch>
+  <Files "server-card.json">
+    Header set Access-Control-Allow-Origin "*"
+  </Files>
+</IfModule>
+
+# Plain-text site summaries for AI assistants: show them in the browser, as UTF-8
+<IfModule mod_mime.c>
+  AddType text/plain .md
+  AddCharset utf-8 .md .txt
 </IfModule>
 
 <IfModule mod_deflate.c>

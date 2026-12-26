@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { PageHero } from "@/components/PageHero";
+import { LogoMark } from "@/components/Logo";
 import { SkillGrid } from "@/components/SkillGrid";
 import { CtaSection } from "@/components/CtaSection";
 import { SectionBackdrop } from "@/components/SectionBackdrop";
@@ -24,32 +25,42 @@ export default function AboutPage() {
             <div className="relative">
               <div
                 aria-hidden
-                className="absolute -inset-8 -z-10 animate-glow rounded-full bg-[radial-gradient(circle,rgba(255,31,61,0.3),transparent_65%)] blur-2xl"
+                className="absolute -inset-8 -z-10 animate-glow rounded-full glow bg-[radial-gradient(circle,rgba(255,31,61,0.3),transparent_65%)] blur-2xl"
               />
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-line bg-gradient-to-b from-surface-2 to-surface">
+              <div className="portrait card card-featured relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-line bg-gradient-to-b from-surface-2 to-surface">
                 {profile.photo ? (
-                  <Image
-                    src={profile.photo}
-                    alt={`Portrait of ${profile.name}, ${profile.role}`}
-                    priority
-                    fill
-                    sizes="(min-width: 1024px) 400px, 100vw"
-                    className="object-cover"
-                  />
+                  <>
+                    <Image
+                      src={profile.photo}
+                      alt={`Portrait of ${profile.name}, ${profile.role}`}
+                      priority
+                      fill
+                      sizes="(min-width: 1024px) 400px, 100vw"
+                      className="object-cover light:hidden"
+                    />
+                    {/* The theme toggle loads this before switching, so the box is never empty */}
+                    <Image
+                      src={profile.photoLight}
+                      alt={`Portrait of ${profile.name}, ${profile.role}`}
+                      loading="lazy"
+                      fill
+                      sizes="(min-width: 1024px) 400px, 100vw"
+                      data-theme-photo
+                      className="hidden object-cover light:block"
+                    />
+                  </>
                 ) : (
                   <div
                     role="img"
                     aria-label={`Profile photo placeholder for ${profile.name}`}
                     className="flex h-full flex-col items-center justify-center gap-4 bg-grid"
                   >
-                    <span className="font-display text-8xl font-bold tracking-tighter text-white/90">
-                      A<span className="text-accent">A</span>
-                    </span>
+                    <LogoMark className="size-24" />
                     <span className="text-xs uppercase tracking-[0.25em] text-muted">Photo coming soon</span>
                   </div>
                 )}
               </div>
-              <dl className="mt-4 divide-y divide-line rounded-2xl border border-line bg-surface/60">
+              <dl className="card mt-4 divide-y divide-line rounded-2xl border border-line bg-surface/60">
                 {[
                   ["Role", profile.role],
                   ["Focus", profile.tagline],
@@ -67,7 +78,7 @@ export default function AboutPage() {
 
           <div className="space-y-8">
             <Reveal>
-              <p className="font-display text-3xl font-medium leading-tight tracking-tight text-white md:text-4xl">
+              <p className="font-display text-3xl font-medium leading-tight tracking-tight text-strong md:text-4xl">
                 <AccentText text={hook} />
               </p>
             </Reveal>
@@ -91,18 +102,18 @@ export default function AboutPage() {
                 as="li"
                 key={d.title}
                 lift
-                className="group relative overflow-hidden rounded-3xl border border-line bg-surface p-8 transition-colors duration-300 hover:border-accent/50"
+                className="card group relative overflow-hidden rounded-3xl border border-line bg-surface p-8 transition-colors duration-300 hover:border-accent/50"
               >
                 <span
                   aria-hidden
-                  className="absolute right-6 top-4 font-display text-7xl font-bold tracking-tighter text-white/[0.04] transition-colors duration-500 group-hover:text-accent/15"
+                  className="absolute right-6 top-4 font-display text-7xl font-bold tracking-tighter text-strong/[0.04] transition-colors duration-500 group-hover:text-accent/15"
                 >
                   0{i + 1}
                 </span>
                 <span className="grid size-12 place-items-center rounded-xl bg-accent/10 text-accent transition-colors group-hover:bg-accent-deep group-hover:text-white">
                   <Icon name={d.icon} className="size-6" />
                 </span>
-                <h3 className="mt-8 font-display text-xl font-bold tracking-tight text-white">{d.title}</h3>
+                <h3 className="mt-8 font-display text-xl font-bold tracking-tight text-strong">{d.title}</h3>
                 <p className="mt-3 leading-relaxed text-muted">{d.text}</p>
               </StaggerItem>
             ))}

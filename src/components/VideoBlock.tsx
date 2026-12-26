@@ -5,21 +5,28 @@ import { Eyebrow, Icon } from "./primitives";
  * Demo walkthrough slot. Accepts an .mp4 path (self-hosted) or any embeddable
  * URL (YouTube/Vimeo/Loom embed link). Shows a styled placeholder when empty.
  */
-export function VideoBlock({ url, title }: { url?: string; title: string }) {
+export function VideoBlock({ url, title, poster }: { url?: string; title: string; poster?: string }) {
   const isFile = url && /\.(mp4|webm)$/i.test(url);
   return (
     <section aria-labelledby="demo-heading" className="py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <Eyebrow>Demo</Eyebrow>
-          <h2 id="demo-heading" className="mb-8 font-display text-3xl font-bold tracking-tight text-white md:text-4xl">
+          <h2 id="demo-heading" className="mb-8 font-display text-3xl font-bold tracking-tight text-strong md:text-4xl">
             Walkthrough
           </h2>
-          <div className="relative aspect-video overflow-hidden rounded-[2rem] border border-line bg-surface-2">
+          <div className="card relative aspect-video overflow-hidden rounded-[2rem] border border-line bg-surface-2">
             {isFile ? (
-              <video src={url} controls preload="metadata" className="h-full w-full object-cover">
-                <track kind="captions" />
-              </video>
+              <video
+                src={url}
+                poster={poster}
+                aria-label={`${title}: demo walkthrough`}
+                controls
+                muted
+                playsInline
+                preload="metadata"
+                className="h-full w-full object-cover"
+              />
             ) : url ? (
               <iframe
                 src={url}

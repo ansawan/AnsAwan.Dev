@@ -1,11 +1,13 @@
 import { PageHero } from "@/components/PageHero";
 import { Faq } from "@/components/Faq";
+import { JsonLd } from "@/components/JsonLd";
 import { CtaSection } from "@/components/CtaSection";
 import { SectionBackdrop } from "@/components/SectionBackdrop";
 import { ScrollZoom, Stagger, StaggerItem } from "@/components/motion";
 import { ButtonLink, Container, Icon, SectionHeading } from "@/components/primitives";
 import { contact, faq, pageMeta, services, site } from "@/data/content";
 import { pageMetadata } from "@/lib/seo";
+import { servicesSchema } from "@/lib/schema";
 
 export const metadata = pageMetadata({ ...pageMeta.services, path: "/services" });
 
@@ -27,7 +29,7 @@ export default function ServicesPage() {
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-4 py-2 text-sm text-paper transition-colors hover:border-accent/60 hover:text-white"
+                  className="chip inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-4 py-2 text-sm text-paper transition-colors hover:border-accent/60 hover:text-strong"
                 >
                   <span className="font-display text-xs text-accent">0{i + 1}</span>
                   {s.title}
@@ -45,10 +47,10 @@ export default function ServicesPage() {
           <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="scroll-mt-24">
             <Container>
               <ScrollZoom>
-                <div className="relative isolate overflow-hidden rounded-[2rem] border border-line bg-surface">
+                <div className="card relative isolate overflow-hidden rounded-[2rem] border border-line bg-surface">
                   <div
                     aria-hidden
-                    className={`absolute -z-10 size-[480px] rounded-full bg-[radial-gradient(circle,rgba(255,31,61,0.16),transparent_65%)] blur-2xl ${
+                    className={`absolute -z-10 size-[480px] rounded-full glow bg-[radial-gradient(circle,rgba(255,31,61,0.16),transparent_65%)] blur-2xl ${
                       i % 2 ? "-left-40 -top-40" : "-right-40 -top-40"
                     }`}
                   />
@@ -64,7 +66,7 @@ export default function ServicesPage() {
                       </div>
                       <h2
                         id={`${s.id}-title`}
-                        className="mt-6 font-display text-3xl font-bold leading-tight tracking-tight text-white md:text-4xl"
+                        className="mt-6 font-display text-3xl font-bold leading-tight tracking-tight text-strong md:text-4xl"
                       >
                         {s.title}
                       </h2>
@@ -81,7 +83,7 @@ export default function ServicesPage() {
                             <Icon name="clock" className="size-4 text-accent" />
                             Typical timeline
                           </dt>
-                          <dd className="mt-2 font-display text-xl font-bold text-white">{s.timeline}</dd>
+                          <dd className="mt-2 font-display text-xl font-bold text-strong">{s.timeline}</dd>
                         </div>
                       </dl>
 
@@ -135,6 +137,7 @@ export default function ServicesPage() {
       </section>
 
       <CtaSection />
+      <JsonLd data={servicesSchema} />
     </>
   );
 }

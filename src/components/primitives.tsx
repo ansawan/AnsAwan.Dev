@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Fragment } from "react";
+import { siWhatsapp } from "simple-icons";
 import type { IconName } from "@/data/content";
 import { Reveal } from "./motion";
 
@@ -11,7 +12,8 @@ export function AccentText({ text, className = "text-accent" }: { text: string; 
     <>
       {parts.map((part, i) =>
         part.startsWith("*") && part.endsWith("*") ? (
-          <span key={i} className={className}>
+          // The hl classes only do anything in light mode (red pill behind the words)
+          <span key={i} className={`${className} hl${part.length <= 18 ? " hl-tilt" : ""}`}>
             {part.slice(1, -1)}
           </span>
         ) : (
@@ -33,6 +35,8 @@ const paths: Record<
   | "arrowLeft"
   | "external"
   | "linkedin"
+  | "whatsapp"
+  | "phone"
   | "github"
   | "mail"
   | "menu"
@@ -46,7 +50,9 @@ const paths: Record<
   | "alert"
   | "lightbulb"
   | "trophy"
-  | "play",
+  | "play"
+  | "sun"
+  | "moon",
   React.ReactNode
 > = {
   brain: (
@@ -179,6 +185,13 @@ const paths: Record<
   chevronDown: <path d="m6 9 6 6 6-6" />,
   check: <path d="M20 6 9 17l-5-5" />,
   play: <path d="M6 3 20 12 6 21 6 3z" />,
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </>
+  ),
+  moon: <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />,
   calendar: (
     <>
       <rect width="18" height="18" x="3" y="4" rx="2" />
@@ -194,6 +207,11 @@ const paths: Record<
   lightbulb: (
     <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4" />
   ),
+  // Brand logo, drawn filled (see Icon below)
+  whatsapp: null,
+  phone: (
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+  ),
   trophy: (
     <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z" />
   ),
@@ -202,6 +220,13 @@ const paths: Record<
 export type AnyIcon = keyof typeof paths;
 
 export function Icon({ name, className = "size-5" }: { name: AnyIcon; className?: string }) {
+  if (name === "whatsapp") {
+    return (
+      <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className={className}>
+        <path d={siWhatsapp.path} />
+      </svg>
+    );
+  }
   return (
     <svg
       aria-hidden
@@ -224,8 +249,8 @@ const base =
   "group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display text-sm font-semibold tracking-tight transition-all duration-300";
 
 const variants = {
-  primary: "bg-accent-deep text-white hover:shadow-[0_0_32px_0_rgba(255,31,61,0.45)]",
-  ghost: "border border-line bg-white/[0.03] text-paper hover:border-accent/60 hover:bg-white/[0.06]",
+  primary: "bg-accent-deep text-white hover:shadow-[0_0_32px_0_rgba(255,31,61,0.45)] light:hover:shadow-[0_8px_24px_-8px_rgba(225,6,0,0.45)]",
+  ghost: "btn-secondary border border-line bg-strong/[0.03] text-paper hover:border-accent/60 hover:bg-strong/[0.06]",
   light: "bg-white text-ink hover:bg-paper",
 };
 
@@ -238,13 +263,30 @@ export function ButtonLink({
   variant = "primary",
   className = "",
   icon = "arrow",
+  download = false,
+  disabled = false,
 }: {
   href: string;
   children: React.ReactNode;
   variant?: keyof typeof variants;
   className?: string;
   icon?: AnyIcon | null;
+  /** Saves the file instead of navigating to it (e.g. a PDF). */
+  download?: boolean;
+  /** Not a link yet, e.g. "Coming soon". Stays readable but clearly inactive. */
+  disabled?: boolean;
 }) {
+  if (disabled) {
+    return (
+      <button
+        type="button"
+        disabled
+        className={`${base} cursor-not-allowed border border-dashed border-muted/60 bg-transparent text-muted ${className}`}
+      >
+        {children}
+      </button>
+    );
+  }
   const cls = `${base} ${variants[variant]} ${className}`;
   const inner = (
     <>
@@ -252,6 +294,13 @@ export function ButtonLink({
       {icon && <Icon name={icon} className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />}
     </>
   );
+  if (download) {
+    return (
+      <a href={href} download className={cls}>
+        {inner}
+      </a>
+    );
+  }
   if (isExternal(href)) {
     return (
       <a href={href} className={cls} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
@@ -267,11 +316,11 @@ export function ButtonLink({
 }
 
 /** Small arrow text link, e.g. "All projects →" */
-export function ArrowLink({ href, children }: { href: string; children: React.ReactNode }) {
+export function ArrowLink({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
   return (
     <Link
       href={href}
-      className="group inline-flex items-center gap-2 font-display text-sm font-semibold text-paper transition-colors hover:text-accent"
+      className={`group inline-flex items-center gap-2 font-display text-sm font-semibold text-paper transition-colors hover:text-accent ${className}`}
     >
       {children}
       <Icon name="arrow" className="size-4 transition-transform group-hover:translate-x-1" />
@@ -312,7 +361,7 @@ export function SectionHeading({
     <Reveal className="mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
       <div className="max-w-2xl">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h2 id={id} className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
+        <h2 id={id} className="font-display text-3xl font-bold tracking-tight text-strong sm:text-4xl md:text-5xl">
           <AccentText text={title} />
         </h2>
         {intro && <p className="mt-4 text-lg leading-relaxed text-muted">{intro}</p>}
@@ -326,7 +375,7 @@ export function ConceptBadge({ className = "" }: { className?: string }) {
   return (
     <span
       title="Demo / concept project. Case study details to be finalized"
-      className={`inline-flex rounded-full border border-white/15 bg-ink/70 px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-muted backdrop-blur ${className}`}
+      className={`inline-flex rounded-full border border-strong/15 bg-ink/70 light:bg-surface px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-muted backdrop-blur ${className}`}
     >
       Concept
       <span className="sr-only"> (demo project, case study details to be finalized)</span>
@@ -336,6 +385,6 @@ export function ConceptBadge({ className = "" }: { className?: string }) {
 
 export function Tag({ children }: { children: React.ReactNode }) {
   return (
-    <li className="rounded-md border border-line bg-ink/60 px-2.5 py-1 font-mono text-xs text-paper/80">{children}</li>
+    <li className="chip rounded-md border border-line bg-ink/60 px-2.5 py-1 font-mono text-xs text-paper/80">{children}</li>
   );
 }

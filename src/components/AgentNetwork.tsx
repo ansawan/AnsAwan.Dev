@@ -6,7 +6,12 @@ import { useEffect, useRef } from "react";
 type Node = { x: number; y: number; vx: number; vy: number; r: number; hub: boolean };
 type Pulse = { a: number; b: number; t: number; speed: number };
 
-const RED = "255,31,61";
+/** Canvas colours can't come from CSS classes, so each theme has its own set. */
+const PALETTES = {
+  dark: { red: "255,31,61", cursor: "255,255,255", core: "rgba(255,255,255,0.95)", hub: "#ffd6dc", link: 0.45, glow: 0.9, mid: 0.35 },
+  light: { red: "225,6,0", cursor: "17,17,17", core: "rgba(17,17,17,0.95)", hub: "#111111", link: 0.35, glow: 0.3, mid: 0.12 },
+};
+const palette = () => PALETTES[document.documentElement.dataset.theme === "light" ? "light" : "dark"];
 const INTERACTIVE = "a,button,input,select,textarea,label,[role=tab]";
 
 /**
@@ -49,12 +54,17 @@ export function AgentNetwork({
     const glow = document.createElement("canvas");
     glow.width = glow.height = 64;
     const g = glow.getContext("2d")!;
-    const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    grad.addColorStop(0, `rgba(${RED},0.9)`);
-    grad.addColorStop(0.35, `rgba(${RED},0.35)`);
-    grad.addColorStop(1, `rgba(${RED},0)`);
-    g.fillStyle = grad;
-    g.fillRect(0, 0, 64, 64);
+    let colors = palette();
+    function paintGlow() {
+      const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, `rgba(${colors.red},${colors.glow})`);
+      grad.addColorStop(0.35, `rgba(${colors.red},${colors.mid})`);
+      grad.addColorStop(1, `rgba(${colors.red},0)`);
+      g.clearRect(0, 0, 64, 64);
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 64, 64);
+    }
+    paintGlow();
 
     const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
@@ -160,7 +170,7 @@ export function AgentNetwork({
           const b = nodes[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < linkDist) {
-            ctx!.strokeStyle = `rgba(${RED},${(1 - d / linkDist) * 0.45})`;
+            ctx!.strokeStyle = `rgba(${colors.red},${(1 - d / linkDist) * colors.link})`;
             ctx!.beginPath();
             ctx!.moveTo(a.x, a.y);
             ctx!.lineTo(b.x, b.y);
@@ -174,7 +184,7 @@ export function AgentNetwork({
         nodes.forEach((n) => {
           const d = Math.hypot(n.x - pointer.x, n.y - pointer.y);
           if (d < 200) {
-            ctx!.strokeStyle = `rgba(255,255,255,${(1 - d / 200) * 0.22})`;
+            ctx!.strokeStyle = `rgba(${colors.cursor},${(1 - d / 200) * 0.22})`;
             ctx!.beginPath();
             ctx!.moveTo(pointer.x, pointer.y);
             ctx!.lineTo(n.x, n.y);
@@ -190,7 +200,7 @@ export function AgentNetwork({
         const x = a.x + (b.x - a.x) * p.t;
         const y = a.y + (b.y - a.y) * p.t;
         ctx!.drawImage(glow, x - 9, y - 9, 18, 18);
-        ctx!.fillStyle = "rgba(255,255,255,0.95)";
+        ctx!.fillStyle = colors.core;
         ctx!.beginPath();
         ctx!.arc(x, y, 1.3, 0, Math.PI * 2);
         ctx!.fill();
@@ -200,7 +210,7 @@ export function AgentNetwork({
       nodes.forEach((n, i) => {
         const s = n.r * (n.hub ? 9 : 6) * (drag?.i === i ? 1.5 : 1);
         ctx!.drawImage(glow, n.x - s / 2, n.y - s / 2, s, s);
-        ctx!.fillStyle = n.hub ? "#ffd6dc" : `rgba(${RED},1)`;
+        ctx!.fillStyle = n.hub ? colors.hub : `rgba(${colors.red},1)`;
         ctx!.beginPath();
         ctx!.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx!.fill();
@@ -296,6 +306,14 @@ export function AgentNetwork({
       area.addEventListener("pointerleave", onLeave);
     }
 
+    // Repaint in the new colours when the visitor switches theme
+    const themeWatch = new MutationObserver(() => {
+      colors = palette();
+      paintGlow();
+      draw();
+    });
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
     resize();
     if (reduce) draw();
     else start();
@@ -303,6 +321,7 @@ export function AgentNetwork({
     return () => {
       stop();
       ro.disconnect();
+      themeWatch.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       area.removeEventListener("pointermove", onMove);

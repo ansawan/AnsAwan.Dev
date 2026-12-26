@@ -5,7 +5,13 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Depth3D } from "@/components/Depth3D";
 import { SocialDock } from "@/components/SocialDock";
-import { site, socials, profile } from "@/data/content";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { WebMcp } from "@/components/WebMcp";
+import { JsonLd } from "@/components/JsonLd";
+import { site } from "@/data/content";
+import { siteSchema } from "@/lib/schema";
+import { ogImage } from "@/lib/seo";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -30,11 +36,22 @@ export const metadata: Metadata = {
     title: site.title,
     description: site.description,
     locale: "en_US",
+    images: [ogImage],
+  },
+  icons: {
+    icon: [
+      { url: "/logo/favicon.svg", type: "image/svg+xml" },
+      { url: "/logo/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/logo/apple-touch-icon.png",
   },
   twitter: {
     card: "summary_large_image",
+    site: "@ansawandev",
+    creator: "@ansawandev",
     title: site.title,
     description: site.description,
+    images: [ogImage],
   },
   robots: { index: true, follow: true },
 };
@@ -44,22 +61,13 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  jobTitle: profile.role,
-  url: site.url,
-  address: { "@type": "PostalAddress", addressCountry: profile.location },
-  nationality: { "@type": "Country", name: profile.origin },
-  ...(profile.photo ? { image: `${site.url}${profile.photo}` } : {}),
-  sameAs: [socials.linkedin, socials.github],
-  knowsAbout: site.keywords,
-};
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+    // The head script may set data-theme before React loads
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <a
           href="#main"
@@ -72,12 +80,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main">{children}</main>
           <Depth3D />
           <SocialDock />
+          {/* Floating light/dark switch, bottom right on every page */}
+          <ThemeToggle className="fixed bottom-4 right-4 z-40 grid !size-12 bg-ink/80 shadow-[0_0_30px_rgba(0,0,0,0.5)] backdrop-blur-xl light:shadow-[0_8px_24px_rgba(17,17,17,0.18)]" />
           <Footer />
         </Providers>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <WebMcp />
+        <JsonLd data={siteSchema} />
       </body>
     </html>
   );

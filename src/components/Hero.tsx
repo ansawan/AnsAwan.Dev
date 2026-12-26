@@ -62,7 +62,7 @@ export function Hero() {
     >
       {/* Background: glow + interactive agent network */}
       <div aria-hidden className="absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-1/2 h-[760px] w-[760px] -translate-x-1/2 -translate-y-1/2 animate-glow rounded-full bg-[radial-gradient(circle,rgba(255,31,61,0.26)_0%,rgba(225,6,0,0.08)_40%,transparent_70%)] blur-2xl" />
+        <div className="absolute left-1/2 top-1/2 h-[760px] w-[760px] -translate-x-1/2 -translate-y-1/2 animate-glow rounded-full glow bg-[radial-gradient(circle,rgba(255,31,61,0.26)_0%,rgba(225,6,0,0.08)_40%,transparent_70%)] blur-2xl" />
       </div>
       <motion.div
         aria-hidden
@@ -81,7 +81,7 @@ export function Hero() {
             <motion.p
               layoutId="hero-name"
               transition={{ duration: 0.8, ease }}
-              className="whitespace-nowrap font-display text-5xl font-bold tracking-[-0.04em] text-white sm:text-7xl lg:text-9xl"
+              className="whitespace-nowrap font-display text-5xl font-bold tracking-[-0.04em] text-strong sm:text-7xl lg:text-9xl"
             >
               {hero.intro.split("").map((ch, i) => (
                 <motion.span
@@ -116,7 +116,7 @@ export function Hero() {
               <motion.p
                 layoutId="hero-name"
                 transition={{ duration: 0.8, ease }}
-                className={`inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 py-2 pr-4 text-sm font-medium text-paper backdrop-blur ${
+                className={`chip inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 py-2 pr-4 text-sm font-medium text-paper backdrop-blur ${
                   profile.avatar ? "pl-1.5" : "pl-4"
                 }`}
               >
@@ -128,7 +128,16 @@ export function Hero() {
                       width={32}
                       height={32}
                       priority
-                      className="size-8 rounded-full object-cover ring-2 ring-accent/70"
+                      className="size-8 rounded-full object-cover ring-2 ring-accent/70 light:hidden"
+                    />
+                    {/* Both are in the page and CSS shows one, so the wrong photo never flashes */}
+                    <Image
+                      src={profile.avatarLight}
+                      alt=""
+                      width={32}
+                      height={32}
+                      loading="eager"
+                      className="hidden size-8 rounded-full bg-accent-deep object-cover ring-2 ring-accent/70 light:block"
                     />
                     <span className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full border-2 border-ink bg-accent" />
                   </span>
@@ -150,15 +159,15 @@ export function Hero() {
 
           <h1
             id="hero-heading"
-            className="max-w-5xl text-balance font-display text-[2.5rem] font-bold leading-[1.02] tracking-[-0.04em] text-white sm:text-6xl lg:text-[5.5rem]"
+            className="max-w-5xl text-balance font-display text-[2.5rem] font-bold leading-[1.02] tracking-[-0.04em] text-strong sm:text-6xl lg:text-[5.5rem]"
           >
             {words.map(({ word, accent }, i) => (
-              <span key={i} className="inline-block overflow-hidden pb-1 align-top">
+              <span key={i} className={`inline-block overflow-hidden pb-1 align-top ${accent ? "hl-mask" : ""}`}>
                 <motion.span
                   initial={{ y: "110%" }}
                   animate={main ? { y: 0 } : { y: "110%" }}
                   transition={{ duration: 0.8, delay: main ? base + i * 0.05 : 0, ease }}
-                  className={`inline-block ${accent ? "text-accent" : ""}`}
+                  className={`inline-block ${accent ? "text-accent hl hl-tilt" : ""}`}
                 >
                   {word}
                 </motion.span>
@@ -203,18 +212,18 @@ export function Hero() {
                   <dt className="mt-1 text-[10px] uppercase tracking-[0.12em] text-muted sm:text-xs sm:tracking-[0.14em]">
                     {s.label}
                   </dt>
-                  <dd className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                  <dd className="font-display text-2xl font-bold tracking-tight text-strong sm:text-3xl">
                     <Counter value={s.value} suffix={s.suffix} start={main} />
                   </dd>
                 </div>
               ))}
             </dl>
             {heroStats.placeholder && (
-              <p className="mt-3 text-[11px] uppercase tracking-[0.14em] text-muted/70">Placeholder figures</p>
+              <p className="mt-3 text-[11px] uppercase tracking-[0.14em] text-muted/70 light:text-faint">Placeholder figures</p>
             )}
           </motion.div>
 
-          <p className="mt-10 hidden text-xs text-muted/80 md:block" aria-hidden>
+          <p className="mt-10 hidden text-xs text-muted/80 light:text-faint md:block" aria-hidden>
             Tip: grab a node and throw it.
           </p>
         </motion.div>
@@ -229,7 +238,9 @@ export function Hero() {
                 <span
                   key={`${k}-${i}`}
                   className={`flex items-center whitespace-nowrap font-display text-[16vw] font-bold leading-none tracking-[-0.05em] text-transparent md:text-[10vw] ${
-                    i === 0 ? "[-webkit-text-stroke:1px_rgba(255,31,61,0.55)]" : "[-webkit-text-stroke:1px_rgba(255,255,255,0.14)]"
+                    i === 0
+                      ? "[-webkit-text-stroke:1px_rgba(255,31,61,0.55)] light:text-accent-deep light:[-webkit-text-stroke:0]"
+                      : "[-webkit-text-stroke:1px_rgba(255,255,255,0.14)] light:text-strong light:[-webkit-text-stroke:0]"
                   }`}
                 >
                   {word}

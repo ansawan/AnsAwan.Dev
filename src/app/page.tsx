@@ -2,6 +2,7 @@ import { Hero } from "@/components/Hero";
 import { Manifesto } from "@/components/Manifesto";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { WhatIDo } from "@/components/WhatIDo";
+import { BookTeaser } from "@/components/BookTeaser";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Process } from "@/components/Process";
 import { TechMarquee } from "@/components/TechMarquee";
@@ -44,6 +45,8 @@ export default function HomePage() {
           </ScrollZoom>
         </Container>
       </section>
+
+      <BookTeaser />
 
       <Process />
       <ImpactMetrics />
